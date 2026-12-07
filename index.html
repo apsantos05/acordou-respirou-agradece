@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acordou, Respirou, Agradece — Diário de 30 Dias | Sol Marques</title>
+<meta name="description" content="Um diário de 30 dias de gratidão e fé, escrito por Sol Marques. Uma reflexão curta por dia, uma pergunta e um espaço para você escrever o que agradece.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Acordou, Respirou, Agradece — Diário de 30 Dias">
+<meta property="og:description" content="Cinco minutos por manhã, durante 30 dias, para começar o dia com gratidão e fé. Por Sol Marques.">
+<meta property="og:image" content="https://apsantos05.github.io/acordou-respirou-agradece/capa.png">
+<meta property="og:url" content="https://apsantos05.github.io/acordou-respirou-agradece/">
+<link rel="icon" href="capa.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --creme: #fbf4e6;
+    --papel: #fffaf0;
+    --sol: #e8a020;
+    --sol-escuro: #b9720a;
+    --terra: #5a3418;
+    --tinta: #33241a;
+    --suave: #7a6656;
+    --linha: #ead9bd;
+    --folha: #55703f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--creme);
+    color: var(--tinta);
+    font-family: "Nunito Sans", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .serifa { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.15; color: var(--terra); }
+  .faixa { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 56px 0; }
+
+  /* topo */
+  .topo { padding: 40px 0 48px; text-align: center; background: radial-gradient(120% 80% at 50% 0%, #ffe9b8 0%, var(--creme) 70%); }
+  .selo { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sol-escuro); margin-bottom: 18px; }
+  h1 { font-size: clamp(34px, 9vw, 54px); letter-spacing: -.01em; }
+  h1 em { font-style: italic; font-weight: 400; color: var(--sol-escuro); }
+  .sub { margin: 18px auto 0; max-width: 520px; font-size: 19px; color: var(--suave); }
+
+  /* capa do diário */
+  .capa-wrap { margin: 36px auto 32px; perspective: 900px; }
+  .capa {
+    width: 220px; height: 300px; margin: 0 auto; border-radius: 6px 14px 14px 6px;
+    background: linear-gradient(160deg, #f6c453 0%, #e8a020 55%, #c97b10 100%);
+    box-shadow: -6px 0 0 #a9650a inset, 0 24px 40px -18px rgba(90, 52, 24, .55);
+    transform: rotateY(-14deg) rotateZ(-2deg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px 22px; color: #fff8e8; text-align: center; position: relative; overflow: hidden;
+  }
+  .capa::before {
+    content: ""; position: absolute; top: -70px; left: 50%; width: 180px; height: 180px; margin-left: -90px;
+    border-radius: 50%; background: radial-gradient(circle, #fff3c9 0%, rgba(255, 243, 201, 0) 70%); opacity: .75;
+  }
+  .capa .t { font-family: "Fraunces", serif; font-size: 25px; line-height: 1.2; font-weight: 600; position: relative; }
+  .capa .d { margin-top: 14px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; position: relative; }
+  .capa .a { position: absolute; bottom: 18px; font-size: 12px; letter-spacing: .08em; }
+
+  /* botão */
+  .btn {
+    display: inline-block; background: var(--folha); color: #fff; text-decoration: none;
+    font-weight: 700; font-size: 18px; padding: 17px 30px; border-radius: 999px;
+    box-shadow: 0 10px 22px -10px rgba(85, 112, 63, .9); transition: transform .15s ease;
+  }
+  .btn:hover, .btn:focus-visible { transform: translateY(-2px); }
+  .btn:focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; }
+  .nota { margin-top: 12px; font-size: 14px; color: var(--suave); }
+
+  h2 { font-size: clamp(27px, 6.5vw, 36px); margin-bottom: 18px; }
+  p + p { margin-top: 14px; }
+
+  /* como funciona */
+  .passos { list-style: none; display: grid; gap: 14px; margin-top: 24px; }
+  .passos li { background: var(--papel); border: 1px solid var(--linha); border-radius: 16px; padding: 20px 20px 20px 66px; position: relative; }
+  .passos li span { position: absolute; left: 18px; top: 18px; width: 34px; height: 34px; border-radius: 50%; background: var(--sol); color: #fff; font-weight: 700; display: grid; place-items: center; font-family: "Fraunces", serif; }
+  .passos strong { display: block; color: var(--terra); }
+
+  /* amostra */
+  .amostra { background: var(--papel); border: 1px solid var(--linha); border-radius: 18px; padding: 28px 24px; margin-top: 24px; box-shadow: 0 18px 30px -24px rgba(90, 52, 24, .5); }
+  .amostra .dia { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sol-escuro); }
+  .amostra blockquote { font-family: "Fraunces", serif; font-size: 22px; line-height: 1.35; color: var(--terra); margin: 10px 0 18px; }
+  .amostra .perg { font-weight: 700; }
+  .linhas { margin-top: 14px; display: grid; gap: 22px; padding-top: 6px; }
+  .linhas i { display: block; border-bottom: 1px dashed #cdb893; height: 1px; }
+  .amostra small { display: block; margin-top: 18px; color: var(--suave); }
+
+  /* listas */
+  .lista { list-style: none; display: grid; gap: 12px; margin-top: 20px; }
+  .lista li { padding-left: 30px; position: relative; }
+  .lista li::before { content: "☀"; position: absolute; left: 0; top: 0; color: var(--sol); }
+
+  /* autora */
+  .autora { background: #fff3d6; border-radius: 22px; padding: 30px 24px; }
+  .autora .ass { margin-top: 16px; font-family: "Fraunces", serif; font-style: italic; font-size: 20px; color: var(--sol-escuro); }
+
+  /* oferta */
+  .oferta { text-align: center; background: var(--terra); color: #fbeed3; border-radius: 26px; padding: 44px 24px; }
+  .oferta h2 { color: #fff; }
+  .preco { font-family: "Fraunces", serif; font-size: 64px; line-height: 1; color: #ffd166; margin: 18px 0 6px; }
+  .preco small { font-size: 26px; vertical-align: top; position: relative; top: 8px; margin-right: 4px; }
+  .oferta .nota { color: #e3cfae; }
+  .oferta .btn { margin-top: 22px; background: #ffd166; color: var(--terra); box-shadow: none; }
+  .oferta ul { list-style: none; margin: 20px auto 0; max-width: 360px; text-align: left; display: grid; gap: 8px; }
+  .oferta li::before { content: "✓  "; color: #ffd166; font-weight: 700; }
+
+  /* perguntas */
+  details { border-bottom: 1px solid var(--linha); padding: 16px 0; }
+  summary { cursor: pointer; font-weight: 700; color: var(--terra); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--sol-escuro); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin-top: 10px; color: var(--suave); }
+
+  footer { text-align: center; padding: 36px 20px 48px; font-size: 14px; color: var(--suave); }
+  footer a { color: var(--sol-escuro); }
+
+  @media (min-width: 720px) {
+    section { padding: 72px 0; }
+    .passos { grid-template-columns: repeat(3, 1fr); }
+    .passos li { padding: 66px 20px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="faixa">
+    <span class="selo">Diário de 30 dias · PDF</span>
+    <h1>Acordou, respirou, <em>agradece.</em></h1>
+    <p class="sub">Cinco minutos por manhã, durante 30 dias, para começar o dia com gratidão e fé em vez de pressa.</p>
+
+    <div class="capa-wrap" aria-hidden="true">
+      <div class="capa">
+        <div class="t">Acordou,<br>Respirou,<br>Agradece</div>
+        <div class="d">Diário de 30 dias</div>
+        <div class="a">Sol Marques</div>
+      </div>
+    </div>
+
+    <a class="btn" href="https://pay.cakto.com.br/b6p56e8">Quero o meu diário · R$ 27</a>
+    <p class="nota">Pagamento único. O acesso chega no seu e-mail.</p>
+  </div>
+</header>
+
+<section>
+  <div class="faixa">
+    <h2>Para quem acorda já devendo o dia</h2>
+    <p>Você abre os olhos e a lista começa: a casa, o trabalho, os filhos, as contas, os outros. Antes do café já está cansada, e o dia nem começou.</p>
+    <p>Este diário é um convite para fazer uma coisa antes de todas as outras: parar, respirar e agradecer. Não é um curso nem uma promessa de vida nova. É um hábito pequeno, que cabe em cinco minutos e muda o tom da manhã.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="faixa">
+    <h2>Como funciona</h2>
+    <ol class="passos">
+      <li><span>1</span><strong>Leia a reflexão do dia</strong>Um texto curto, escrito pela Sol, para ler em um minuto.</li>
+      <li><span>2</span><strong>Responda a pergunta</strong>Uma pergunta simples para você olhar para a sua própria vida.</li>
+      <li><span>3</span><strong>Escreva três gratidões</strong>Três linhas para registrar o que você agradece hoje.</li>
+    </ol>
+
+    <div class="amostra">
+      <div class="dia">Dia 1 · Uma página por dia</div>
+      <blockquote>“A cada manhã, uma oportunidade de fazer diferente. aCORdar… e dar cor para o seu dia.”</blockquote>
+      <p class="perg">Que cor você quer dar ao dia de hoje?</p>
+      <div class="linhas"><i></i><i></i></div>
+      <p class="perg" style="margin-top:22px">Hoje eu agradeço por:</p>
+      <div class="linhas"><i></i><i></i><i></i></div>
+      <small>Trecho do Dia 1 do diário.</small>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="faixa">
+    <h2>O que tem dentro</h2>
+    <ul class="lista">
+      <li><strong>30 reflexões</strong> escritas pela Sol Marques, uma para cada dia.</li>
+      <li><strong>30 perguntas</strong> para você responder com a sua própria letra.</li>
+      <li><strong>Quatro semanas, quatro temas:</strong> acordar, cuidar de si, semear e confiar.</li>
+      <li><strong>Espaço para escrever</strong> três gratidões por dia.</li>
+      <li><strong>PDF</strong> para ler no celular ou imprimir e deixar na cabeceira.</li>
+    </ul>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="faixa">
+    <div class="autora">
+      <h2>Quem escreve</h2>
+      <p>Sou a Sol Marques. Amo livros, poesia, música e gente feliz, e a natureza é a minha inspiração. Todos os dias eu compartilho uma reflexão no TikTok.</p>
+      <p>Reuni neste diário as reflexões de que mais gosto, do jeito que eu mesma uso: ler, pensar um pouco e agradecer antes de sair da cama.</p>
+      <p class="ass">Deus no comando, sempre. — Sol</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="oferta">
+  <div class="faixa">
+    <div class="oferta">
+      <h2>Comece amanhã de manhã</h2>
+      <div class="preco"><small>R$</small>27</div>
+      <p class="nota">Pagamento único, mais R$ 0,99 de taxa de serviço no checkout.</p>
+      <ul>
+        <li>Diário completo de 30 dias em PDF</li>
+        <li>Acesso por e-mail logo após o pagamento</li>
+        <li>Pix, cartão ou PicPay</li>
+        <li>7 dias para pedir o dinheiro de volta</li>
+      </ul>
+      <a class="btn" href="https://pay.cakto.com.br/b6p56e8">Quero o meu diário</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="faixa">
+    <h2>Perguntas frequentes</h2>
+    <details>
+      <summary>É um livro físico?</summary>
+      <p>Não. É um arquivo PDF. Você pode ler e responder no celular, ou imprimir em casa ou em uma gráfica.</p>
+    </details>
+    <details>
+      <summary>Como eu recebo?</summary>
+      <p>Depois do pagamento, o acesso chega no e-mail que você informar na compra. Você lê o diário na área de membros da Cakto e pode baixar o PDF para imprimir.</p>
+    </details>
+    <details>
+      <summary>Preciso ser de alguma religião?</summary>
+      <p>O diário fala de Deus e de fé cristã, do jeito que a Sol fala nos vídeos. Quem não é religiosa também aproveita as reflexões e o exercício de gratidão.</p>
+    </details>
+    <details>
+      <summary>Quanto tempo leva por dia?</summary>
+      <p>Cerca de cinco minutos: um para ler, o resto para escrever.</p>
+    </details>
+    <details>
+      <summary>E se eu não gostar?</summary>
+      <p>Você tem 7 dias a partir da compra para pedir o reembolso, sem precisar explicar o motivo.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <p>Sol Marques · <a href="https://www.tiktok.com/@solmarques00">@solmarques00</a></p>
+  <p>Pagamento processado pela Cakto.</p>
+</footer>
+
+</body>
+</html>
